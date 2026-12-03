@@ -1,5 +1,7 @@
 # LJ Signal Lab
 
+[![Quality Gate](https://github.com/Lokrajjoshi/lj-signal-lab/actions/workflows/quality-gate.yml/badge.svg)](https://github.com/Lokrajjoshi/lj-signal-lab/actions/workflows/quality-gate.yml)
+
 Evidence-first data quality and workflow validation for analyst-minded engineers.
 
 Turn a CSV into a small, explainable quality report:
