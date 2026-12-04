@@ -27,6 +27,17 @@ class ApiValidatorTests(unittest.TestCase):
             [],
         )
 
+    def test_reports_non_object_payload(self):
+        self.assertEqual(
+            validate_response(["status", "ok"]),
+            [{
+                "path": "$",
+                "rule": "object",
+                "severity": "error",
+                "message": "Response must be a JSON object",
+            }],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
