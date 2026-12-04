@@ -11,6 +11,15 @@ def validate_response(
 ) -> list[dict[str, str]]:
     """Return deterministic validation signals for a JSON response."""
     signals: list[dict[str, str]] = []
+
+    if not isinstance(payload, dict):
+        return [{
+            "path": "$",
+            "rule": "object",
+            "severity": "error",
+            "message": "Response must be a JSON object",
+        }]
+
     required = required or set()
     allowed_statuses = allowed_statuses or set()
 
