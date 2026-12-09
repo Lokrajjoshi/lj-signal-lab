@@ -17,5 +17,15 @@ class SignalLabTests(unittest.TestCase):
         self.assertEqual(report["duplicate_rows"], 1)
 
 
+    def test_empty_input_returns_stable_report(self):
+        report = inspect_rows([])
+        self.assertEqual(report["rows"], 0)
+        self.assertEqual(report["columns"], [])
+        self.assertEqual(report["missing_cells"], 0)
+        self.assertEqual(report["duplicate_rows"], 0)
+        self.assertEqual(report["status_counts"], {})
+        self.assertEqual(report["quality_score"], 100.0)
+
+
 if __name__ == "__main__":
     unittest.main()
