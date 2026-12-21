@@ -43,17 +43,22 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Create an explainable CSV quality report.")
     parser.add_argument("csv_path", type=Path)
     parser.add_argument("--json", action="store_true", dest="as_json")
+    parser.add_argument("--min-score", type=float, help="Fail when quality score is below this value.")
     args = parser.parse_args()
     report = inspect_csv(args.csv_path)
     if args.as_json:
         print(json.dumps(report, indent=2))
-        return
-    print(f"Rows: {report['rows']}")
-    print(f"Columns: {len(report['columns'])}")
-    print(f"Quality score: {report['quality_score']}")
-    print(f"Missing cells: {report['missing_cells']}")
-    print(f"Duplicate rows: {report['duplicate_rows']}")
-    print(f"Statuses: {report['status_counts']}")
+    else:
+        print(f"Rows: {report['rows']}")
+        print(f"Columns: {len(report['columns'])}")
+        print(f"Quality score: {report['quality_score']}")
+        print(f"Missing cells: {report['missing_cells']}")
+        print(f"Duplicate rows: {report['duplicate_rows']}")
+        print(f"Statuses: {report['status_counts']}")
+
+    if args.min_score is not None and report["quality_score"] < args.min_score:
+        raise SystemExit(f"Quality score {report['quality_score']} is below minimum {args.min_score}.")
+    return
 
 
 if __name__ == "__main__":

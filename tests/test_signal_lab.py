@@ -27,5 +27,11 @@ class SignalLabTests(unittest.TestCase):
         self.assertEqual(report["quality_score"], 100.0)
 
 
+    def test_quality_score_is_stable_for_threshold_decisions(self):
+        report = inspect_rows([{"project_id": "P-1", "status": "Done"}, {"project_id": "P-2", "status": ""}])
+        self.assertEqual(report["quality_score"], 75.0)
+        self.assertLess(report["quality_score"], 80.0)
+
+
 if __name__ == "__main__":
     unittest.main()
